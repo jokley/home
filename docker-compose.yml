@@ -35,22 +35,22 @@ services:
       example-network:
         ipv4_address: 172.16.238.11
 
-  nodered:
-    container_name: nodered
-    image: nodered/node-red
-    restart: unless-stopped
-    ports:
-      - 1880:1880
-    volumes:
-      - ./homeassistant/nodered:/data
-    depends_on:
-      - home-assistant
-      - mosquitto
-    environment:
-      TZ: "Europe/Austria"
-    networks:
-        example-network:
-          ipv4_address: 172.16.238.12
+#  nodered:
+#    container_name: nodered
+#    image: nodered/node-red
+#    restart: unless-stopped
+#    ports:
+#      - 1880:1880
+#    volumes:
+#      - ./homeassistant/nodered:/data
+#    depends_on:
+#      - home-assistant
+#      - mosquitto
+#    environment:
+#      TZ: "Europe/Austria"
+#    networks:
+#        example-network:
+#          ipv4_address: 172.16.238.12
 
   mosquitto:
       image: eclipse-mosquitto:2
@@ -79,22 +79,22 @@ services:
         ipv4_address: 172.16.238.14
 
 
-  grafana:
-    image: grafana/grafana:9.2.3
-    restart: unless-stopped
-    env_file:
-      - home.env
-    depends_on:
-      - influxdb
-    ports:
-      - '3000:3000'
-    volumes:
-      - ./grafana/:/etc/grafana
-      - ./grafana/plugins/:/var/lib/grafana/plugins
-    networks:
-      example-network:
-        ipv4_address: 172.16.238.15
-  
+#  grafana:
+#    image: grafana/grafana:9.2.3
+#    restart: unless-stopped
+#    env_file:
+#      - home.env
+#    depends_on:
+#      - influxdb
+#    ports:
+#      - '3000:3000'
+#    volumes:
+#      - ./grafana/:/etc/grafana
+#      - ./grafana/plugins/:/var/lib/grafana/plugins
+#    networks:
+#      example-network:
+#        ipv4_address: 172.16.238.15
+#  
   nginx:
     image: arm64v8/nginx
     container_name: nginx
